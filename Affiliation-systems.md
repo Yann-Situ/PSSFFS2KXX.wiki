@@ -20,7 +20,7 @@ Throw call order:
 call orders:
 - `ball.select(selector)`
     - `selector.select_ball(ball)` optional, only if the method exists
-- ball.deselect(selector)
+- `ball.deselect(selector)`
     - `selector.deselect_ball(ball)` optional, only if the method exists
 
 ### Character holding system
@@ -32,3 +32,10 @@ current call orders:
 - `character.get_out(...)`
     - `character.enable_physics()`
     - `old_holder.free_character(character)`
+
+Possible new implementation using state system:
+CharacterHolder is a Node2D, that has an `@export var held_state : HeldState` that is supposed to implement the behavior of the character when it is held.
+CharacterHolder should check for a condition to hold a character. If this condition is met, it should call character.can_be_held(new_holder) (which handles priorities between handlers) and in case it is true, call character.get_in(new_holder).
+I don't know yet how to handle get_out and free_character... Maybe just using states, with exit and conditions inside the node code?
+I don't know how to handle multiple characters... Maybe states are not suited? Maybe just implement process(delta, character) functions?
+Maybe decorrelate PlayerHolder from CharacterHolder?
