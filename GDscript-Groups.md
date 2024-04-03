@@ -1,5 +1,8 @@
 ## GDscript Groups
 
+/!\ this is a bit outdated as groups are not really used in the current implementation.
+A preferred paradigm is to use "components" and `@export var node : Node` to handle dependencies.
+
 ### physicbodies
 Must inherit from `physicbodies.gd`.
 
